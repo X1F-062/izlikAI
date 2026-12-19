@@ -1,0 +1,12 @@
+[
+  { "id": 1, "intent": "15 Ocak 2027 09:00 final sınavıma geri sayım koy", "expectedType": "countdown" },
+  { "id": 2, "intent": "25 dakikalık pomodoro odaklanma sayacı kur", "expectedType": "pomodoro" },
+  { "id": 3, "intent": "Bugünkü yapılacaklar listem: rapor yaz, mail at, spor yap", "expectedType": "todo" },
+  { "id": 4, "intent": "Günde 8 bardak su içme takibi", "expectedType": "habit" },
+  { "id": 5, "intent": "Samsun hava durumunu göster", "expectedType": "weather" },
+  { "id": 6, "intent": "Dolar kaç TL oldu?", "expectedType": "currency" },
+  { "id": 7, "intent": "Tokyo saati kaç?", "expectedType": "clock" },
+  { "id": 8, "intent": "   FİNAL   SINAVIMA   GERİ   SAYIM   KOY!!!  ", "expectedType": "countdown" },
+  { "id": 9, "intent": "GitHub ve Vercel hızlı erişim linklerim", "expectedType": "link" },
+  { "id": 10, "intent": "Haftalık çalışma saatlerim grafiği: Pzt 4, Sal 6, Çar 5", "expectedType": "chart" }
+]
