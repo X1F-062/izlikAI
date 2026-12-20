@@ -1,121 +1,139 @@
-# TUVAL // OS v3.0 — Retro AI-Native Kişisel Tuval
+# izlikAI: Retro AI-Native Kişisel Tuval
 
-Claude Home Screen widget'larından esinlenerek geliştirilen, kullanıcının giriş yaptıktan sonra **bomboş bir tuvalde** yapmak istediği eylemi doğal dille (yazılı veya sesli) yazıp anında çalışan, canlı verili ve **çakışmasız (non-overlapping)** retro widget'lara dönüştürebildiği AI-native web uygulaması.
+> **Boş bir tuval. Söylediğin her şey çalışan bir widget olur.**
+
+izlikAI, Claude Home Screen widget'larından esinlenen bir web uygulamasıdır. Giriş yaptığında karşında **bomboş bir tuval** vardır. Ne istediğini yazarsın ya da söylersin (*"Samsun hava durumu"*, *"100 euro kaç TL"*, *"final sınavıma geri sayım koy"*). Uygulama isteğini bir widget'a çevirir, önce **önizleme** olarak gösterir ve **"Saklayayım mı?"** diye sorar. Onaylarsan widget tuvale sabitlenir. Zamanla tuval, yalnızca sana ait, işe yarar bir sayfaya dönüşür.
+
+Her telefon fabrikadan aynı uygulamalarla çıkar. izlikAI'nin fikri tersi: **niyet söylendiği anda ürün ortaya çıksın.**
 
 ## Bağlantılar
-- **Canlı Uygulama (Vercel / GitHub Pages):** `BURAYA_CANLI_LINKI_YAZ`
-- **Demo Videosu (YouTube):** `BURAYA_YOUTUBE_DEMO_LINKINI_YAZ`
-- **FDE Başvuru Kaydı (YouTube, Liste dışı):** `BURAYA_FDE_VIDEO_LINKINI_YAZ` *(isteğe bağlı)*
 
-## Ekran Görüntüleri
-*(Uygulamayı çalıştırdıktan sonra boş tuval ve en az 4 kutulu dolu tuval ekran görüntülerini `screenshots/` klasörüne ekleyip aşağıdaki bağlantıları aktif edin.)*
-- Boş Tuval: `screenshots/empty-canvas.png`
-- Dolu Tuval (4+ Kutu): `screenshots/full-canvas.png`
+| | |
+|---|---|
+| 🚀 **Canlı uygulama** | <https://izlik-ai.vercel.app/> |
+| 🎬 **Demo videosu** | <https://youtu.be/0yrj88mVOFc> |
+| 💼 **FDE başvuru kaydı** | <https://youtu.be/MdyzZeH6ULw> |
 
----
+*Uygulama arayüzünde **TUVAL // OS** adıyla görünür.*
 
-## Zorunlu Özellikler (Z1–Z9)
-| # | Özellik | Durum | Uygulama |
-|---|---|---|---|
-| Z1 | **Giriş (login)** | ✅ | Kullanıcı adı ile izole oturum (`localStorage`); her kullanıcı yalnızca kendi tuvalini görür. |
-| Z2 | **Boş tuval** | ✅ | İlk girişte sayfada hiçbir hazır kutu bulunmaz. |
-| Z3 | **Niyetten kutu** | ✅ | Yazılı giriş + Web Speech API Türkçe sesli giriş (`Gemini 2.5 Flash` veya yerleşik deterministik yerel motor). |
-| Z4 | **"Saklayayım mı?" onayı** | ✅ | Yeni widget tuval üzerinde kesikli çerçeveli **hayalet önizleme** olarak gelir; *Hayır* siler, *Sabitle* kaydeder. |
-| Z5 | **Pin, taşı, boyutlandır** | ✅ | Serbest sürükle-bırak, köşeden boyutlandırma, 20px Snap-to-Grid ve **çakışma önleme motoru** (`src/layout.js`). |
-| Z6 | **Düzenle ve sil** | ✅ | Her widget içinde doğal dille iyileştirme (`mavi yap`, `büyüt`, `ilerleme çubuğu ekle`, şehir/kur değiştirme) ve silme. |
-| Z7 | **Kalıcılık** | ✅ | Tüm sayfalar, kutular, konumlar, boyutlar, içerikler ve tema ayarları `localStorage`'da saklanır. |
-| Z8 | **Canlı yayın** | ⏳ | Vercel / GitHub Pages üzerinde statik deploy için hazırdır (`npm run build`). |
-| Z9 | **Güvenli hata yönetimi** | ✅ | 15 sn zaman aşımı (`AbortController`), katı JSON şema doğrulaması (XSS koruması), çift döviz API yedeği ve anlaşılır hata mesajları. |
+## Ekran görüntüleri
 
----
+**Giriş ekranı**
 
-## Öne Çıkan Özellikler (50 Özellik & 19 Etkileşimli Widget)
-Uygulama içindeki **`50 ÖZELLİK`** kataloğu ve **`Ctrl+K` Komut Paleti** üzerinden tüm özellikler aranabilir ve çalıştırılabilir:
+![Giriş ekranı](screenshots/login.png)
 
-- **Tuval & Pencere Yönetimi (1–12):** Çoklu çalışma sayfası sekmeleri, sürükle-bırak, boyutlandırma, 20px Snap-to-Grid, otomatik ızgara dizilimi, çakışmasız kompakt duvar dizilimi, `%60–%140` zoom, akıllı katmanlama, kilitleme, başlığa katlama (WindowShade), tam ekran odak ve kopyalama.
-- **Retro Görünüm & Kişiselleştirme (13–20):** 5 retro tema (`Archival Cream`, `Amber CRT`, `Mint Terminal`, `Vapor Dusk`, `Blueprint`), 3 tuval deseni (`grid`, `dots`, `plain`), aç/kapa CRT scanline filtresi, widget bazlı 6 vurgu rengi, arama & tür filtresi, gizlenebilir araç çubuğu, Web Audio API **8-bit ses efektleri**, canlı üst çubuk saati.
-- **Üretkenlik & Kontroller (21–30):** `Ctrl+K` Komut Paleti, `Ctrl+Z` / `Ctrl+Y` Geri Al / Yinele, 4 hazır şablon paketi (*Öğrenci Masası*, *Geliştirici Paneli*, *Finans & Hava*, *Günlük Odak*), Türkçe sesli komut, hayalet önizleme, konuşarak iyileştirme, kullanıcı bazlı kalıcılık, JSON yedekleme/yükleme, tek tıkla JSON kopyalama, güvenli sayfa sıfırlama.
-- **Geliştirilmiş Ana Widget'lar (31–40):**
-  - `weather` (Open-Meteo): WMO hava ikonu, Türkçe durum, hissedilen sıcaklık, 24s sıcaklık eğrisi, nem & rüzgâr çubukları.
-  - `currency` (`frankfurter.dev` + `open.er-api.com` yedekli): CRT ekran, hızlı tutar çipleri, `⇄` çevirme ve 10 günlük trend grafiği.
-  - `pomodoro`: Dairesel SVG sayaç halkası, oturum noktaları, `ODAK / MOLA` ve bitiş zili.
-  - `countdown`: Flip-clock kartları ve çizgili hedef ilerleme çubuğu.
-  - `clock`: Analog SVG kadran + CRT dijital saat + gündüz/gece göstergesi.
-  - `todo`, `habit`, `chart` (dinamik sütun eklemeli), `note` (çizgili kâğıt + kelime/karakter), `link` (dinamik link ekleme/silme).
-- **9 Yeni Retro Mini Uygulama (41–49) & Katalog (50):**
-  - `calculator`, `stopwatch`, `converter`, `mood`, `breath`, `password`, `dice`, `palette`, `quote` ve `50 Özellik Kataloğu & Güvenlik Denetçisi`.
+**Boş tuval:** giriş yapınca hiçbir hazır kutu yok, yalnızca "Bugün masanda ne olsun?" kartı ve komut satırı.
 
----
+![Boş tuval](screenshots/empty-canvas.png)
 
-## Mimari ("Decision, Not Generate")
-LLM'den ham HTML/JS üretip çalıştırmak (XSS ve test riski) yerine, model yalnızca yapılandırılmış JSON şeması üretir:
+**Dolu tuval (4 widget):** odaklanma sayacı, su takibi, final sınavı geri sayımı ve hızlı not.
+
+![Dolu tuval](screenshots/full-canvas.png)
+
+## Neler yapabilir?
+
+- **Doğal dille widget üretme:** Yazılı ya da Türkçe sesli komutla.
+- **Onay akışı:** Her yeni widget kesikli çerçeveli bir hayalet önizleme olarak gelir. *Hayır* siler, *Sabitle* kaydeder.
+- **Serbest düzen:** Sürükle-bırak, köşeden boyutlandırma, 20 px ızgaraya oturma ve **çakışma önleme**.
+- **Konuşarak iyileştirme:** "mavi yap", "büyüt", "ilerleme çubuğu ekle", şehir ya da kur değiştirme.
+- **Kalıcılık:** Sayfa yenilense de kutular aynı yerde, aynı boyutta ve aynı içerikte kalır.
+- **Anahtarsız da çalışır:** Gemini API anahtarı varsa Gemini, yoksa deterministik yerel motor devreye girer.
+- **Güvenli hata yönetimi:** Zaman aşımı, şema doğrulama ve anlaşılır hata mesajları.
+
+### 19 etkileşimli widget
+
+| Grup | Widget'lar |
+|---|---|
+| Canlı veri | `weather` (Open-Meteo, 24 saatlik eğri), `currency` (Frankfurter + ExchangeRate yedekli, 10 günlük trend) |
+| Zaman | `clock` (analog + dijital), `countdown` (flip kartlar, ilerleme çubuğu), `pomodoro`, `stopwatch` |
+| Planlama | `todo`, `habit`, `note`, `link`, `chart` |
+| Araçlar | `calculator`, `converter`, `password`, `palette`, `dice` |
+| İyi oluş | `mood`, `breath`, `quote` |
+
+<details>
+<summary>Ek özellikler (zorunlu değil)</summary>
+
+- 5 retro tema (`Archival Cream`, `Amber CRT`, `Mint Terminal`, `Vapor Dusk`, `Blueprint`), 3 tuval deseni, CRT scanline filtresi, 8-bit ses efektleri
+- Çoklu çalışma sayfası sekmeleri, `%60–%140` zoom, kilitleme, otomatik dizilim, tam ekran odak
+- `Ctrl+K` komut paleti, `Ctrl+Z` / `Ctrl+Y`, hazır şablon paketleri (*Öğrenci Masası*, *Geliştirici Paneli*, *Finans & Hava*, *Günlük Odak*)
+- JSON yedekleme ve yükleme
+</details>
+
+## Ödev gereksinimleri (Z1–Z9)
+
+| # | Gereksinim | Uygulama |
+|---|---|---|
+| Z1 | Giriş | Kullanıcı adıyla yerel oturum; her kullanıcı yalnızca kendi tuvalini görür (`localStorage`). |
+| Z2 | Boş tuval | İlk girişte hazır kutu yok. |
+| Z3 | Niyetten kutu | Yazılı ve Türkçe sesli giriş → Gemini 2.5 Flash ya da yerel motor. |
+| Z4 | "Saklayayım mı?" | Önce önizleme; *Hayır* siler, *Sabitle* kaydeder. |
+| Z5 | Pin, taşı, boyutlandır | Sürükle-bırak, köşeden boyutlandırma, ızgara ve çakışma önleme (`src/layout.js`). |
+| Z6 | Düzenle ve sil | Doğal dille iyileştirme ve silme. |
+| Z7 | Kalıcılık | Kutular, konumlar, boyutlar ve içerik `localStorage`'da. |
+| Z8 | Canlı yayın | Vercel üzerinde yayında: <https://izlik-ai.vercel.app/> |
+| Z9 | Güvenli hata yönetimi | 15 sn zaman aşımı (`AbortController`), katı JSON şeması, anlaşılır hata mesajları. |
+
+## Mimari: "Decision, not generate"
+
+Model ham HTML ya da JS **üretmez**. Yalnızca bir JSON kutu tanımı üretir. Şema doğrulayıcıdan geçen tanımı, önceden yazılmış React bileşenleri çizer. Böylece XSS riski ve test edilemezlik ortadan kalkar: model, kataloğundaki 19 türden birini seçer ve parametreleri doldurur.
 
 ```mermaid
 flowchart LR
-    U["Kullanıcı Niyeti<br/>(Yazılı / Sesli)"] --> M{"Motor Seçimi"}
-    M -->|"API Anahtarı Var"| G["Gemini 2.5 Flash<br/>(temperature: 0, JSON)"]
-    M -->|"Anahtarsız Mod"| L["Deterministik Yerel Motor<br/>(src/llm.js)"]
-    G --> V["Şema Doğrulayıcı<br/>(src/schema.js)"]
+    U["Kullanıcı niyeti<br/>(yazılı / sesli)"] --> M{"Motor"}
+    M -->|"API anahtarı var"| G["Gemini 2.5 Flash<br/>(temperature 0, JSON)"]
+    M -->|"Anahtarsız"| L["Yerel kural motoru<br/>(src/llm.js)"]
+    G --> V["Şema doğrulayıcı<br/>(src/schema.js)"]
     L --> V
-    V -->|"Geçerli (19 tür)"| P["Hayalet Önizleme<br/>(Saklayayım mı?)"]
-    V -->|"Geçersiz / Hata"| E["Güvenli Hata Mesajı (Z9)"]
-    P -->|"Sabitle"| R["Çakışmasız Tuval Motoru<br/>(src/layout.js)"]
-    R --> S["localStorage +<br/>SHA-256 Denetçi"]
+    V -->|"Geçerli (19 tür)"| P["Önizleme: Saklayayım mı?"]
+    V -->|"Geçersiz / hata"| E["Hata mesajı (Z9)"]
+    P -->|"Sabitle"| R["Çakışmasız tuval<br/>(src/layout.js)"]
+    R --> S["localStorage"]
 ```
 
-### Güvenlik ve API Anahtarı Politikası
-- Kodda veya repoda hiçbir API anahtarı **bulunmaz** (`.env` dosyası `.gitignore` içindedir).
-- Gemini API anahtarı yalnızca kullanıcının tarayıcısında (`localStorage`) tutulur.
-- Doğrulanmış şemalar `src/components/Widgets.jsx` ve `src/components/ExtraWidgets.jsx` içindeki hazır React bileşenleriyle çizilir; ham HTML çalıştırılmaz.
+### Güvenlik ve API anahtarı
 
-### Sorgu Başına Yaklaşık Maliyet
-- **Model:** `gemini-2.5-flash` (`temperature: 0`, `responseMimeType: "application/json"`)
-- **Ücretsiz katman (Google AI Studio):** **$0 / sorgu**
-- **Anahtarsız yerel motor:** **$0 / sorgu**
-- **Ücretli katman tahmini** (~450 girdi + ~150 çıktı tokenı): **~$0.0002 / sorgu**
+- Repoda **API anahtarı yoktur**. `.env` dosyası `.gitignore` içindedir; `.env.example` yalnızca yer tutucu içerir.
+- Gemini anahtarı uygulama içinden girilir ve yalnızca kullanıcının tarayıcısında (`localStorage`) tutulur. Sunucu tarafı yoktur.
+- Bileşenler yalnızca doğrulanmış alanları basar. Model çıktısı hiçbir zaman HTML olarak çalıştırılmaz.
 
----
+### Sorgu başına maliyet
 
-## Kullanılan Teknolojiler
-- **Ön yüz:** React 18, Vite 6, Tailwind CSS v4, Lucide React
-- **Tipografi:** Fraunces, Space Grotesk, IBM Plex Mono (tam Türkçe karakter desteği)
-- **Canlı API'ler:** Open-Meteo (hava durumu), Frankfurter v1 & ExchangeRate API (döviz kurları), Web Speech API (sesli giriş), Web Audio API (retro ses efektleri)
-- **Test:** Node.js yerleşik test runner (`node --test`) + Golden Set eval betiği
+Model `gemini-2.5-flash`, `temperature: 0`. Ücretsiz katmanda (Google AI Studio) **0 $**, anahtarsız yerel motorda **0 $**. Ücretli katman tahmini: ~450 giriş + ~150 çıkış token ≈ **0,0005 $** (giriş 0,30 $, çıkış 2,50 $ per 1M token varsayımıyla; güncel fiyatı kontrol edin).
 
----
+## Teknolojiler
 
-## Kurulum & Çalıştırma
+React 18, Vite 6, Tailwind CSS v4, Lucide React · Gemini API, Open-Meteo, Frankfurter, Web Speech API, Web Audio API · Tipografi: Fraunces, Space Grotesk, IBM Plex Mono · Test: Node.js yerleşik test runner (`node --test`) · Yayın: Vercel.
+
+## Kurulum
+
 ```bash
 npm install
-npm run dev
+npm run dev        # geliştirme
+npm run build      # üretim derlemesi
+npm run preview    # derlemeyi yerelde aç
 ```
 
-Üretim derlemesi:
+Ortam değişkeni ya da sunucu gerekmez. Gemini anahtarı uygulama içinden girilir; girilmezse yerel motor çalışır.
+
+## Testler ve determinizm
+
 ```bash
-npm run build
-npm run preview
+npm run test:unit
 ```
 
----
+Şema doğrulama, desteklenmeyen tür reddi (XSS), deterministik SHA-256, metamorfik Türkçe varyant (`FİNAL SINAVIMA GERİ SAYIM` → `countdown`), şehir ve döviz ayrıştırma, çakışma önleme ve düzen testlerini kapsar. API anahtarı gerekmez.
 
-## Testler & Determinizm
-1. **Birim, şema ve çakışma testleri (API anahtarı gerektirmez):**
-   ```bash
-   npm run test:unit
-   ```
-2. **Golden Set LLM Eval testi (10 örnek niyet, `temperature: 0`, sabit referans tarih):**
-   ```bash
-   GEMINI_API_KEY="senin_anahtarin" npm run test:eval
-   ```
+**Sonuç:** `npm run test:unit` → **11/11 geçti**. `npm run build` → başarılı.
 
-### Güncel Test Sonuçları
-- **`npm run test:unit`:** **11/11 PASS (%100)**
-  - Geçerli şema doğrulama, desteklenmeyen tür (XSS/Z9) reddi
-  - Deterministik SHA-256 hash üretimi
-  - Metamorfik Türkçe varyant (`FİNAL SINAVIMA GERİ SAYIM` → `countdown`)
-  - Türkçe şehir adı büyük/küçük harf biçimlendirme (`samsun` → `Samsun Hava Durumu`)
-  - Döviz miktarı ve para birimi ayrıştırma (`100 euro kaç tl` → `EUR/TRY, 100`)
-  - 50 özellik kataloğu bütünlük kontrolü ve 9 yeni retro widget testi
-  - Çakışma önleme (`resolveOverlaps`), boyutlandırma sınırı (`clampResizeToFree`), en yakın boş alan (`findNearestFreeSpot`) ve duvar dizilimi (`compactMasonryLayout`) testleri
-- **`npm run build`:** Başarılı (`vite build`, hatasız üretim paketi)
-- **`npm run test:eval`:** *(`GEMINI_API_KEY` ile çalıştırılıp sonucu buraya eklenecektir)*
+**Golden set eval** (10 örnek niyet, `temperature: 0`, sabit referans tarih):
+
+```bash
+# macOS / Linux
+GEMINI_API_KEY="anahtarin" npm run test:eval
+# Windows PowerShell
+$env:GEMINI_API_KEY="anahtarin"; npm run test:eval
+```
+
+## Sınırlar
+
+Giriş gerçek kimlik doğrulama değildir; veriler tarayıcıdadır ve cihazlar arasında paylaşılmaz. Yerel motor, serbest dil anlayışında Gemini kadar esnek değildir.

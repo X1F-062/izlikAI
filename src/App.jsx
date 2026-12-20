@@ -549,7 +549,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tuval-backup-${user}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `izlikAI-backup-${user}-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     notify('JSON yedek indirildi');
@@ -722,8 +722,8 @@ export default function App() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#fffbf2] border border-[#1e1a16]" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#e0a422] border border-[#1e1a16]" />
               </div>
-              <span className="text-[11px] font-mono-data font-bold tracking-widest uppercase">
-                TUVAL // OS v3.0
+              <span className="text-[11px] font-mono-data font-bold tracking-widest">
+                izlikAI // OS v3.0
               </span>
             </div>
             <span className="text-[10px] font-mono-data font-bold bg-[#18221b] text-[#72f1b8] px-1.5 py-0.5 rounded">
@@ -737,7 +737,7 @@ export default function App() {
                 <Terminal className="w-3.5 h-3.5" /> RETRO AI WORKSPACE
               </div>
               <h1 className="font-display text-3xl font-bold text-[#1e1a16] tracking-tight pt-1">
-                Tuvaline hoş geldin.
+                izlikAI'ye hoş geldin.
               </h1>
               <p className="text-sm text-[#5e564c] leading-relaxed">
                 19 etkileşimli widget, 5 retro tema, çoklu çalışma sayfaları ve toplam 50 özellik
@@ -782,7 +782,7 @@ export default function App() {
             <Sparkles className="w-4 h-4" />
           </div>
           <span className="font-display font-bold text-xl tracking-tight text-[#1e1a16] hidden sm:inline">
-            Tuval
+            izlikAI
           </span>
           <span className="text-[10px] font-mono-data font-bold px-1.5 py-0.5 rounded bg-[#f4ecdc] border border-[#1e1a16] text-[#1e1a16] truncate">
             @{user}

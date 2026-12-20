@@ -797,7 +797,7 @@ const QUOTES = [
   { text: 'İyi tasarım az ama öz tasarımdır.', author: 'Dieter Rams' },
   { text: 'Detaylar detay değildir; tasarımı oluşturan onlardır.', author: 'Charles Eames' },
   { text: 'Ölçebildiğin şeyi iyileştirebilirsin.', author: 'Peter Drucker' },
-  { text: 'Hata yapmaktan korkmayan, en hızlı öğrenendir.', author: 'Tuval OS' },
+  { text: 'Hata yapmaktan korkmayan, en hızlı öğrenendir.', author: 'izlikAI' },
 ];
 
 export function QuoteWidget({ data, accent, onUpdateData, onSound }) {

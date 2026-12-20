@@ -1,7 +1,7 @@
 import { validateWidgetSpec } from './schema.js';
 
 const SYSTEM_PROMPT = `
-Sen retro estetikte çalışan bir AI-Native Tuval motorusun.
+Sen retro estetikte çalışan izlikAI (AI-Native Tuval) motorusun.
 Kullanıcının yazdığı eylemi/niyeti anlayıp YALNIZCA geçerli bir JSON widget tanımı döndür.
 ASLA HTML, JavaScript veya markdown kod bloğu yazma. Yalnızca ham JSON döndür.
 "Decision, not generate" ilkesine uy: Yalnızca aşağıdaki 10 türden birini seç ve parametreleri doldur.

@@ -178,7 +178,7 @@ export function FeatureCatalogModal({ open, onClose, onCreatePrompt }) {
         <div className="h-11 px-4 bg-[#e05a2b] border-b-2 border-[#1e1a16] flex items-center justify-between text-white shrink-0">
           <div className="flex items-center gap-2 font-mono-data font-bold text-xs tracking-wider">
             <Sparkles className="w-4 h-4" />
-            <span>TUVAL // OS — 50 ÖZELLİK KATALOĞU</span>
+            <span>izlikAI // OS — 50 ÖZELLİK KATALOĞU</span>
             <span className="px-1.5 py-0.5 rounded bg-[#18221b] text-[#72f1b8] border border-white/30 text-[10px]">
               {FEATURES_LIST.length} / 50 AKTİF
             </span>
